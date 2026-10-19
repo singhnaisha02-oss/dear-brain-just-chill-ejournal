@@ -10,33 +10,155 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedAffirmationsRouteImport } from './routes/_authenticated/affirmations'
+import { Route as AuthenticatedChecklistRouteImport } from './routes/_authenticated/checklist'
+import { Route as AuthenticatedGoalsRouteImport } from './routes/_authenticated/goals'
+import { Route as AuthenticatedMoodRouteImport } from './routes/_authenticated/mood'
+import { Route as AuthenticatedPastRouteImport } from './routes/_authenticated/past'
+import { Route as AuthenticatedPlannerRouteImport } from './routes/_authenticated/planner'
+import { Route as AuthenticatedSwotRouteImport } from './routes/_authenticated/swot'
+import { Route as AuthenticatedYappingRouteImport } from './routes/_authenticated/yapping'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAffirmationsRoute =
+  AuthenticatedAffirmationsRouteImport.update({
+    id: '/affirmations',
+    path: '/affirmations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedChecklistRoute = AuthenticatedChecklistRouteImport.update({
+  id: '/checklist',
+  path: '/checklist',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedGoalsRoute = AuthenticatedGoalsRouteImport.update({
+  id: '/goals',
+  path: '/goals',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMoodRoute = AuthenticatedMoodRouteImport.update({
+  id: '/mood',
+  path: '/mood',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPastRoute = AuthenticatedPastRouteImport.update({
+  id: '/past',
+  path: '/past',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPlannerRoute = AuthenticatedPlannerRouteImport.update({
+  id: '/planner',
+  path: '/planner',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSwotRoute = AuthenticatedSwotRouteImport.update({
+  id: '/swot',
+  path: '/swot',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedYappingRoute = AuthenticatedYappingRouteImport.update({
+  id: '/yapping',
+  path: '/yapping',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/affirmations': typeof AuthenticatedAffirmationsRoute
+  '/checklist': typeof AuthenticatedChecklistRoute
+  '/goals': typeof AuthenticatedGoalsRoute
+  '/mood': typeof AuthenticatedMoodRoute
+  '/past': typeof AuthenticatedPastRoute
+  '/planner': typeof AuthenticatedPlannerRoute
+  '/swot': typeof AuthenticatedSwotRoute
+  '/yapping': typeof AuthenticatedYappingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/affirmations': typeof AuthenticatedAffirmationsRoute
+  '/checklist': typeof AuthenticatedChecklistRoute
+  '/goals': typeof AuthenticatedGoalsRoute
+  '/mood': typeof AuthenticatedMoodRoute
+  '/past': typeof AuthenticatedPastRoute
+  '/planner': typeof AuthenticatedPlannerRoute
+  '/swot': typeof AuthenticatedSwotRoute
+  '/yapping': typeof AuthenticatedYappingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/affirmations': typeof AuthenticatedAffirmationsRoute
+  '/_authenticated/checklist': typeof AuthenticatedChecklistRoute
+  '/_authenticated/goals': typeof AuthenticatedGoalsRoute
+  '/_authenticated/mood': typeof AuthenticatedMoodRoute
+  '/_authenticated/past': typeof AuthenticatedPastRoute
+  '/_authenticated/planner': typeof AuthenticatedPlannerRoute
+  '/_authenticated/swot': typeof AuthenticatedSwotRoute
+  '/_authenticated/yapping': typeof AuthenticatedYappingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/affirmations'
+    | '/checklist'
+    | '/goals'
+    | '/mood'
+    | '/past'
+    | '/planner'
+    | '/swot'
+    | '/yapping'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/affirmations'
+    | '/checklist'
+    | '/goals'
+    | '/mood'
+    | '/past'
+    | '/planner'
+    | '/swot'
+    | '/yapping'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/affirmations'
+    | '/_authenticated/checklist'
+    | '/_authenticated/goals'
+    | '/_authenticated/mood'
+    | '/_authenticated/past'
+    | '/_authenticated/planner'
+    | '/_authenticated/swot'
+    | '/_authenticated/yapping'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +170,108 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/affirmations': {
+      id: '/_authenticated/affirmations'
+      path: '/affirmations'
+      fullPath: '/affirmations'
+      preLoaderRoute: typeof AuthenticatedAffirmationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/checklist': {
+      id: '/_authenticated/checklist'
+      path: '/checklist'
+      fullPath: '/checklist'
+      preLoaderRoute: typeof AuthenticatedChecklistRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/goals': {
+      id: '/_authenticated/goals'
+      path: '/goals'
+      fullPath: '/goals'
+      preLoaderRoute: typeof AuthenticatedGoalsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mood': {
+      id: '/_authenticated/mood'
+      path: '/mood'
+      fullPath: '/mood'
+      preLoaderRoute: typeof AuthenticatedMoodRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/past': {
+      id: '/_authenticated/past'
+      path: '/past'
+      fullPath: '/past'
+      preLoaderRoute: typeof AuthenticatedPastRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/planner': {
+      id: '/_authenticated/planner'
+      path: '/planner'
+      fullPath: '/planner'
+      preLoaderRoute: typeof AuthenticatedPlannerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/swot': {
+      id: '/_authenticated/swot'
+      path: '/swot'
+      fullPath: '/swot'
+      preLoaderRoute: typeof AuthenticatedSwotRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/yapping': {
+      id: '/_authenticated/yapping'
+      path: '/yapping'
+      fullPath: '/yapping'
+      preLoaderRoute: typeof AuthenticatedYappingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAffirmationsRoute: typeof AuthenticatedAffirmationsRoute
+  AuthenticatedChecklistRoute: typeof AuthenticatedChecklistRoute
+  AuthenticatedGoalsRoute: typeof AuthenticatedGoalsRoute
+  AuthenticatedMoodRoute: typeof AuthenticatedMoodRoute
+  AuthenticatedPastRoute: typeof AuthenticatedPastRoute
+  AuthenticatedPlannerRoute: typeof AuthenticatedPlannerRoute
+  AuthenticatedSwotRoute: typeof AuthenticatedSwotRoute
+  AuthenticatedYappingRoute: typeof AuthenticatedYappingRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAffirmationsRoute: AuthenticatedAffirmationsRoute,
+  AuthenticatedChecklistRoute: AuthenticatedChecklistRoute,
+  AuthenticatedGoalsRoute: AuthenticatedGoalsRoute,
+  AuthenticatedMoodRoute: AuthenticatedMoodRoute,
+  AuthenticatedPastRoute: AuthenticatedPastRoute,
+  AuthenticatedPlannerRoute: AuthenticatedPlannerRoute,
+  AuthenticatedSwotRoute: AuthenticatedSwotRoute,
+  AuthenticatedYappingRoute: AuthenticatedYappingRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
