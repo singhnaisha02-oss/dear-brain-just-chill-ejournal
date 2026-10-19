@@ -44,7 +44,7 @@ function Goals() {
       .single();
     if (error) {
       setStatus("error");
-      return toast.error(error.message);
+      { toast.error(error.message); return; }
     }
     setGoals((g) => [...g, data]);
     setTitle("");
@@ -146,8 +146,8 @@ function Goals() {
                   value={[g.progress]}
                   max={100}
                   step={5}
-                  onValueChange={([v]) => setGoals((all) => all.map((x) => (x.id === g.id ? { ...x, progress: v } : x)))}
-                  onValueCommit={([v]) => patch(g.id, { progress: v, done: v === 100 })}
+                  onValueChange={([v = 0]) => setGoals((all) => all.map((x) => (x.id === g.id ? { ...x, progress: v } : x)))}
+                  onValueCommit={([v = 0]) => patch(g.id, { progress: v, done: v === 100 })}
                 />
                 <span className="w-10 text-right text-xs font-extrabold">{g.progress}%</span>
               </div>

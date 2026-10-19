@@ -95,7 +95,7 @@ function Mood() {
             const v = chart[d];
             return (
               <div key={d} className="flex flex-1 flex-col items-center gap-1">
-                <span className="text-lg">{v ? MOODS[v - 1].emoji : "·"}</span>
+                <span className="text-lg">{v ? MOODS[v - 1]?.emoji : "·"}</span>
                 <div className="flex h-24 w-full items-end rounded-full bg-muted">
                   <div className="w-full rounded-full bg-primary/80 transition-all" style={{ height: `${((v ?? 0) / 5) * 100}%` }} />
                 </div>

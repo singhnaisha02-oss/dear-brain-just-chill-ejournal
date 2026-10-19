@@ -59,7 +59,7 @@ function Checklist() {
     e.preventDefault();
     if (!name.trim()) return;
     const { data: h, error } = await supabase.from("habits").insert({ name: name.trim() }).select().single();
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setHabits((x) => [...x, h]);
     setName("");
   }

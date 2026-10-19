@@ -46,7 +46,7 @@ function Affirmations() {
     const { data, error } = await supabase.from("affirmations").insert({ text: text.trim() }).select().single();
     if (error) {
       setStatus("error");
-      return toast.error(error.message);
+      { toast.error(error.message); return; }
     }
     setMine((m) => [data, ...m]);
     setText("");
